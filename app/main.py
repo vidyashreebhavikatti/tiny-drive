@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+from app.routers.health import router as health_router
+from app.routers.auth import router as auth_router
 
 app = FastAPI(
     title="Tiny Drive API",
@@ -6,19 +8,5 @@ app = FastAPI(
     version="1.0.0",
 )
 
-
-@app.get("/", tags=["Root"])
-async def root():
-    return {
-        "message": "Welcome to Tiny Drive API 🚀",
-        "docs": "/docs",
-        "health": "/health",
-    }
-
-
-@app.get("/health", tags=["Health"])
-async def health_check():
-    return {
-        "status": "healthy",
-        "service": "tiny-drive",
-    }
+app.include_router(health_router)
+app.include_router(auth_router)
